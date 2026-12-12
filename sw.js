@@ -1,7 +1,7 @@
 // cache the app so it opens even without reception
 // own cache name prefix, so this app and the first one never delete each other's offline copy
 const PREFIX = 'shmirot2-';
-const CACHE = PREFIX + 'v1';
+const CACHE = PREFIX + 'v7';
 const FILES = ['./', 'index.html', 'manifest.json', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 // take over right away, so a new version shows on the next open instead of after all windows close
 self.addEventListener('install', e => {
