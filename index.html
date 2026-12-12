@@ -44,10 +44,15 @@
   table.sat th.y input.hr { min-width:0; }
   table.sat td input { min-width:110px; }
   /* allocation table (for the commander only – not in the image or the mail) */
-  table.alloc { min-width:0; }
-  table.alloc td input, table.alloc td select { min-width:0; width:100%; border:0; padding:9px 4px; font-size:16px;
+  /* compact allocation tables; side by side when the screen is wide enough */
+  #alloc { display:flex; flex-wrap:wrap; gap:0 12px; align-items:flex-start; }
+  #alloc .wrap { flex:0 1 auto; max-width:100%; }
+  table.alloc { min-width:0; width:auto; table-layout:fixed; }
+  table.alloc th.y { padding:4px 2px; font-size:13px; }
+  table.alloc col.an { width:120px; } table.alloc col.aa { width:62px; } table.alloc col.au { width:52px; }
+  table.alloc td input, table.alloc td select { min-width:0; width:100%; border:0; padding:8px 2px; font-size:16px;
       text-align:center; background:transparent; font-family:inherit; color:inherit; }
-  table.alloc td.nm { width:34%; } table.alloc td.left { font-weight:bold; font-size:16px; }
+  table.alloc td.left { font-weight:bold; font-size:16px; }
   table.alloc td.left.zero { background:#c8e6c9; color:#1b5e20; } table.alloc td.left.over { background:#ffcdd2; color:#b71c1c; }
   .addg { display:block; width:100%; background:#fff; color:var(--head); border-top:1px solid var(--line); border-radius:0; padding:10px; }
   th.y input.hr.note { font-size:12px; font-weight:normal; padding:2px; background:#fffde0; border-radius:4px; }
@@ -209,8 +214,8 @@ let roster = Array.isArray(data._roster) ? data._roster : [];
 roster.forEach(g => { if (g.t !== 'm' && g.t !== 'n1' && g.t !== 'n2') g.t = 'n1'; });
 GROUPS.forEach(([t]) => { while (roster.filter(g => g.t === t).length < 4) roster.push({ n:'', t, a:'' }); });
 function renderAlloc() {
-  $('alloc').innerHTML = GROUPS.map(([t, title]) => `<div class="wrap"><table class="alloc"><tr><th class="title" colspan="4"><span>${title}</span></th></tr>`
-    + `<tr><th class="y">שם</th><th class="y">הקצאה<small>שעות בשבוע</small></th><th class="y">שובץ</th><th class="y">נשאר</th></tr>`
+  $('alloc').innerHTML = GROUPS.map(([t, title]) => `<div class="wrap"><table class="alloc"><colgroup><col class="an"><col class="aa"><col class="au"><col class="au"></colgroup><tr><th class="title" colspan="4"><span>${title}</span></th></tr>`
+    + `<tr><th class="y">שם</th><th class="y">הקצאה<small>בשבוע</small></th><th class="y">שובץ</th><th class="y">נשאר</th></tr>`
     + roster.map((g, i) => g.t !== t ? '' : `<tr><td class="nm"><input data-r="${i}" data-f="n" autocomplete="off" aria-label="שם שומר"></td>`
       + `<td><input data-r="${i}" data-f="a" inputmode="decimal" autocomplete="off" aria-label="הקצאה"></td>`
       + `<td class="used" data-u="${i}"></td><td class="left" data-l="${i}"></td></tr>`).join('')
