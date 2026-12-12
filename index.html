@@ -44,18 +44,19 @@
   table.sat th.y input.hr { min-width:0; }
   table.sat td input { min-width:110px; }
   /* allocation table (for the commander only – not in the image or the mail) */
-  /* compact allocation tables; side by side when the screen is wide enough */
+  /* allocation tables: the three share one row, each stretching evenly (they stack on a phone) */
   #alloc { display:flex; flex-wrap:wrap; gap:0 12px; align-items:flex-start; }
-  #alloc .wrap { flex:0 1 auto; max-width:100%; }
-  table.alloc { min-width:0; width:auto; table-layout:fixed; }
+  #alloc .wrap { flex:1 1 240px; max-width:100%; }
+  table.alloc { min-width:0; width:100%; table-layout:fixed; }
   table.alloc th.y { padding:4px 2px; font-size:13px; }
-  table.alloc col.an { width:120px; } table.alloc col.aa { width:62px; } table.alloc col.au { width:52px; }
+  table.alloc col.aa { width:62px; } table.alloc col.au { width:52px; }
   table.alloc td input, table.alloc td select { min-width:0; width:100%; border:0; padding:8px 2px; font-size:16px;
       text-align:center; background:transparent; font-family:inherit; color:inherit; }
   table.alloc td.left { font-weight:bold; font-size:16px; }
   table.alloc td.left.zero { background:#c8e6c9; color:#1b5e20; } table.alloc td.left.over { background:#ffcdd2; color:#b71c1c; }
   .addg { display:block; width:100%; background:#fff; color:var(--head); border-top:1px solid var(--line); border-radius:0; padding:10px; }
-  th.y input.hr.note { font-size:12px; font-weight:normal; padding:2px; background:#fffde0; border-radius:4px; }
+  th.y input.hr.note { display:block; width:100%; min-width:0; margin-top:2px; font-size:12px; font-weight:normal; padding:3px 2px; background:#fffde0; border:1px dashed #b5a400; border-radius:4px; }
+  th.y input.hr:not(.note) { display:block; }
   small.hn { color:#1b5e20; font-size:13px !important; font-weight:bold !important; }
   th, td { border:1px solid var(--line); padding:0; text-align:center; font-size:14px; }
   th.title { background:var(--head); color:#fff; font-size:16px; padding:8px; }
